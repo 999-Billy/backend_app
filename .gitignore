@@ -1,0 +1,29 @@
+# Sensitive files
+.env
+*.env
+
+# Python cache and bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+
+# IDE/Editor files
+.idea/  # PyCharm
+.vscode/  # VS Code
+*.swp
+*.swo
+
+# OS-specific (Windows/Mac)
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs and databases
+*.log
+*.sqlite3

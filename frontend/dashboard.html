@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Auth App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced with Smooth Animations */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            opacity: 0;
+            animation: fadeInBody 0.5s forwards;
+        }
+        @keyframes fadeInBody {
+            to { opacity: 1; }
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+            to { transform: translateY(0); opacity: 1; }
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #4a90e2;
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+        #userInfo {
+            color: #555;
+            font-size: 1em;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f0f4f8;
+            border-radius: 8px;
+            opacity: 0;
+            animation: fadeInStats 0.6s ease-out forwards 0.3s;
+        }
+        @keyframes fadeInStats {
+            to { opacity: 1; }
+        }
+        .stat {
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .stat:hover {
+            transform: scale(1);
+        }
+        .stat h3 {
+            margin: 0 0 5px;
+            color: #4a90e2;
+        }
+        .stat p {
+            margin: 0;
+            font-weight: bold;
+        }
+        .goal-section {
+            margin-top: 20px;
+        }
+        h2 {
+            color: #4a90e2;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .goal-input {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        #goal {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+        #goal:focus {
+            transform: scale(1.01);
+        }
+        #addGoal {
+            padding: 12px 16px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        #addGoal:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+        }
+        #addGoal:active {
+            transform: translateY(0);
+        }
+        #goalList {
+            list-style: none;
+            padding: 0;
+        }
+        #goalList li {
+            background: #f9f9f9;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eee;
+            transition: background 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        #goalList li.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        #goalList li:hover {
+            background: #eef5ff;
+            transform: translateY(-2px);
+        }
+        #goalList li input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1);
+            transition: transform 0.2s ease;
+        }
+        #goalList li input[type="checkbox"]:checked {
+            transform: scale(1.2);
+        }
+        .goal-text {
+            flex: 1;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .edit-btn, .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-left: 5px;
+            transition: transform 0.2s ease, color 0.3s ease;
+        }
+        .edit-btn:hover, .delete-btn:hover {
+            transform: scale(1.2);
+        }
+        .edit-btn {
+            color: #4a90e2;
+        }
+        .delete-btn {
+            color: #cf1322;
+        }
+        .logout {
+            display: block;
+            text-align: center;
+            margin-top: 32px;
+            padding: 12px;
+            background: #4a90e2;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .logout:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+        }
+        .progress-bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4a90e2;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            .stats { flex-direction: column; }
+            .stat { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="welcome">Welcome!</h1>
+            <p id="userInfo">Your profile details</p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat">
+                <h3>Total Goals</h3>
+                <p id="totalGoals">0</p>
+            </div>
+            <div class="stat">
+                <h3>Completed</h3>
+                <p id="completedGoals">0</p>
+            </div>
+            <div class="stat">
+                <h3>Progress</h3>
+                <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+            </div>
+        </div>
+        
+        <div class="goal-section">
+            <h2>Personal Goal Tracker</h2>
+            <div class="goal-input">
+                <input type="text" id="goal" placeholder="Add a new goal...">
+                <button id="addGoal">Add</button>
+            </div>
+            <ul id="goalList"></ul>
+        </div>
+        
+        <a href="login.html" class="logout" onclick="logout()">Logout</a>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('welcome').textContent = `Welcome, ${user.username}!`;
+            document.getElementById('userInfo').textContent = `Email: ${user.email} | ID: ${user.id}`;
+        } else {
+            window.location.href = 'login.html';
+        }
+
+        let goals = JSON.parse(localStorage.getItem('goals')) || [];
+
+        if (goals.length > 0 && typeof goals[0] === 'string') {
+            goals = goals.map(text => ({ text, completed: false }));
+            localStorage.setItem('goals', JSON.stringify(goals));
+        }
+
+        const goalInput = document.getElementById('goal');
+        const addGoalBtn = document.getElementById('addGoal');
+        const goalList = document.getElementById('goalList');
+        const totalGoalsEl = document.getElementById('totalGoals');
+        const completedGoalsEl = document.getElementById('completedGoals');
+        const progressFill = document.getElementById('progressFill');
+
+        function updateStats() {
+            const total = goals.length;
+            const completed = goals.filter(g => g.completed).length;
+            totalGoalsEl.textContent = total;
+            completedGoalsEl.textContent = completed;
+            const progress = total > 0 ? (completed / total) * 100 : 0;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        function renderGoals() {
+            goalList.innerHTML = '';
+            goals.forEach((goal, index) => {
+                const li = document.createElement('li');
+                li.style.animationDelay = `${index * 0.1}s`;
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = goal.completed;
+                checkbox.onchange = () => {
+                    goals[index].completed = checkbox.checked;
+                    localStorage.setItem('goals', JSON.stringify(goals));
+                    renderGoals();
+                    updateStats();
+                };
+                
+                const span = document.createElement('span');
+                span.className = 'goal-text ' + (goal.completed ? 'completed' : '');
+                span.textContent = goal.text;
+                span.onclick = () => {
+                    const newText = prompt('Edit goal:', goal.text);
+                    if (newText && newText.trim()) {
+                        goals[index].text = newText.trim();
+                        localStorage.setItem('goals', JSON.stringify(goals));
+                        renderGoals();
+                        updateStats();
+                    }
+                };
+                
+                const editBtn = document.createElement('button');
+                editBtn.textContent = 'Edit';
+                editBtn.className = 'edit-btn';
+                editBtn.onclick = span.onclick;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.onclick = () => {
+                    goals.splice(index, 1);
+                    localStorage.setItem('goals', JSON.stringify(goals));
+                    renderGoals();
+                    updateStats();
+                };
+                
+                li.appendChild(checkbox);
+                li.appendChild(span);
+                li.appendChild(editBtn);
+                li.appendChild(deleteBtn);
+                goalList.appendChild(li);
+                
+                // Trigger animation
+                setTimeout(() => li.classList.add('show'), 50);
+            });
+            updateStats();
+        }
+
+        addGoalBtn.addEventListener('click', () => {
+            if (goalInput.value.trim()) {
+                goals.push({ text: goalInput.value.trim(), completed: false });
+                localStorage.setItem('goals', JSON.stringify(goals));
+                goalInput.value = '';
+                renderGoals();
+            }
+        });
+
+        goalInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addGoalBtn.click();
+            }
+        });
+
+        // Add CSS for li animation
+        const style = document.createElement('style');
+        style.textContent = `
+            #goalList li {
+                opacity: 0;
+                transform: translateX(-20px);
+                transition: opacity 0.4s ease, transform 0.4s ease;
+            }
+            #goalList li.show {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        `;
+        document.head.appendChild(style);
+
+        renderGoals();
+
+        function logout() {
+            localStorage.removeItem('user');
+        }
+    </script>
+</body>
+</html>
